@@ -52,13 +52,6 @@ CUMULATIVE_OVERRIDE_KEYS_IN_SOURCE = _PREFIXED_CUMULATIVE_FIELDS + [
 ]
 
 
-def _extract_target_modifier_data(key: str) -> Tuple[str, str]:
-    regex = fr"""
-            (?P<key>{'|'.join(_CUMULATIVE_FIELDS)}) # attribute name (one of ACCUMULATING_OVERRIDES)
-            _?                                      # separator
-            (?P<modifier>(add|remove)?)             # modifier (add, remove or empty)
-    """
-    match = re.search(regex, key, re.VERBOSE)
-    if not match:
-        raise ValueError(f"Not a target modifier key {key}")
-    return match["key"], match["modifier"]
+def _extract_target_modifier_data(key: str) ->Tuple[str, str]:
+    """TODO: Implement this function"""
+    pass

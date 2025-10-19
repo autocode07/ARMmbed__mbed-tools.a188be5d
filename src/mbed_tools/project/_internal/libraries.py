@@ -56,20 +56,6 @@ class LibraryReferences:
     root: Path
     ignore_paths: List[Path]
 
-    def resolve(self) -> None:
-        """Recursively clone all dependencies defined in .lib files."""
-        for lib in self.iter_unresolved():
-            git_ref = lib.get_git_reference()
-            logger.info(f"Resolving library reference {git_ref.repo_url}.")
-            repo = git_utils.clone(git_ref.repo_url, lib.source_code_path)
-            if git_ref.ref:
-                logger.info(f"Checking out revision {git_ref.ref} for library {git_ref.repo_url}.")
-                git_utils.checkout(repo, git_ref.ref)
-
-        # Check if we find any new references after cloning dependencies.
-        if list(self.iter_unresolved()):
-            self.resolve()
-
     def checkout(self, force: bool) -> None:
         """Check out all resolved libs to revision specified in .lib files."""
         for lib in self.iter_resolved():

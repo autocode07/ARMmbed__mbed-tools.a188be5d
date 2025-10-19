@@ -32,20 +32,20 @@ class MbedProgram:
         * A collection of references to external libraries, defined in .lib files located in the program source tree
     """
 
-    def __init__(self, program_files: MbedProgramFiles, mbed_os: MbedOS) -> None:
+    def __init__(self, program_files: MbedProgramFiles, mbed_os: MbedOS
+        ) ->None:
         """Initialise the program attributes.
 
         Args:
             program_files: Object holding paths to a set of files that define an Mbed program.
             mbed_os: An instance of `MbedOS` holding paths to locations in the local copy of the Mbed OS source.
         """
-        self.files = program_files
-        self.root = self.files.mbed_os_ref.parent
-        self.mbed_os = mbed_os
-        self.lib_references = LibraryReferences(root=self.root, ignore_paths=[self.mbed_os.root])
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
-    def from_url(cls, url: str, dst_path: Path, check_mbed_os: bool = True) -> "MbedProgram":
+    def from_url(cls, url: str, dst_path: Path, check_mbed_os: bool=True
+        ) ->'MbedProgram':
         """Fetch an Mbed program from a remote URL.
 
         Args:
@@ -55,32 +55,11 @@ class MbedProgram:
         Raises:
             ExistingProgram: `dst_path` already contains an Mbed program.
         """
-        if _tree_contains_program(dst_path):
-            raise ExistingProgram(
-                f"The destination path '{dst_path}' already contains an Mbed program. Please set the destination path "
-                "to an empty directory."
-            )
-        logger.info(f"Cloning Mbed program from URL '{url}'.")
-        git_utils.clone(url, dst_path)
-
-        program_files = MbedProgramFiles.from_existing(dst_path)
-        if not program_files.mbed_os_ref.exists():
-            raise ProgramNotFound(
-                "This repository does not contain a valid Mbed program at the top level. "
-                "Cloned programs must contain an mbed-os.lib file containing the URL to the Mbed OS repository. It is "
-                "possible you have cloned a repository containing multiple mbed-programs. If this is the case, you "
-                "should cd to a directory containing a program before performing any other operations."
-            )
-
-        try:
-            mbed_os = MbedOS.from_existing(dst_path / MBED_OS_DIR_NAME, check_mbed_os)
-        except ValueError as mbed_err:
-            raise MbedOSNotFound(f"{mbed_err}")
-
-        return cls(program_files, mbed_os)
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
-    def from_new(cls, dir_path: Path) -> "MbedProgram":
+    def from_new(cls, dir_path: Path) ->'MbedProgram':
         """Create an MbedProgram from an empty directory.
 
         Creates the directory if it doesn't exist.
@@ -91,21 +70,12 @@ class MbedProgram:
         Raises:
             ExistingProgram: An existing program was found in the path.
         """
-        if _tree_contains_program(dir_path):
-            raise ExistingProgram(
-                f"An existing Mbed program was found in the directory tree {dir_path}. It is not possible to nest Mbed "
-                "programs. Please ensure there is no mbed-os.lib file in the cwd hierarchy."
-            )
-
-        logger.info(f"Creating Mbed program at path '{dir_path.resolve()}'")
-        dir_path.mkdir(exist_ok=True)
-        program_files = MbedProgramFiles.from_new(dir_path)
-        logger.info(f"Creating git repository for the Mbed program '{dir_path}'")
-        mbed_os = MbedOS.from_new(dir_path / MBED_OS_DIR_NAME)
-        return cls(program_files, mbed_os)
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
-    def from_existing(cls, dir_path: Path, check_mbed_os: bool = True) -> "MbedProgram":
+    def from_existing(cls, dir_path: Path, check_mbed_os: bool=True
+        ) ->'MbedProgram':
         """Create an MbedProgram from an existing program directory.
 
         Args:
@@ -116,37 +86,28 @@ class MbedProgram:
         Raises:
             ProgramNotFound: An existing program was not found in the path.
         """
-        program_root = _find_program_root(dir_path)
-        logger.info(f"Found existing Mbed program at path '{program_root}'")
-        program = MbedProgramFiles.from_existing(program_root)
+        """TODO: Implement this function"""
+        pass
 
-        try:
-            mbed_os = MbedOS.from_existing(program_root / MBED_OS_DIR_NAME, check_mbed_os)
-        except ValueError as mbed_os_err:
-            raise MbedOSNotFound(
-                f"Mbed OS was not found due to the following error: {mbed_os_err}"
-                "\nYou may need to resolve the mbed-os.lib reference. You can do this by performing a `checkout`."
-            )
-
-        return cls(program, mbed_os)
-
-    def resolve_libraries(self) -> None:
+    def resolve_libraries(self) ->None:
         """Resolve all external dependencies defined in .lib files."""
-        self.lib_references.resolve()
+        """TODO: Implement this function"""
+        pass
 
-    def checkout_libraries(self, force: bool = False) -> None:
+    def checkout_libraries(self, force: bool=False) ->None:
         """Check out all resolved libraries to revisions specified in .lib files."""
-        self.lib_references.checkout(force)
+        """TODO: Implement this function"""
+        pass
 
-    def list_known_library_dependencies(self) -> List[MbedLibReference]:
+    def list_known_library_dependencies(self) ->List[MbedLibReference]:
         """Returns a list of all known library dependencies."""
-        return sorted([lib for lib in self.lib_references.iter_all()])
+        """TODO: Implement this function"""
+        pass
 
-    def has_unresolved_libraries(self) -> bool:
+    def has_unresolved_libraries(self) ->bool:
         """Checks if any unresolved library dependencies exist in the program tree."""
-        return bool(list(self.lib_references.iter_unresolved()))
-
-
+        """TODO: Implement this function"""
+        pass
 def parse_url(name_or_url: str) -> Dict[str, str]:
     """Create a valid github/armmbed url from a program name.
 

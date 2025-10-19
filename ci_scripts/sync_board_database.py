@@ -81,23 +81,14 @@ def create_news_item_text_from_boards(prefix: str, board_names: set) -> str:
     return f"{prefix} {', '.join(sorted(board_names))}.\n"
 
 
-def create_news_file_text_from_result(result: DatabaseUpdateResult) -> str:
+def create_news_file_text_from_result(result: DatabaseUpdateResult) ->str:
     """Creates and writes a news file from the result of the database update.
 
     Args:
         result: Result of the database update
     """
-    news_item_text = ""
-    if result.boards_added:
-        news_item_text = create_news_item_text_from_boards("Targets added:", result.boards_added)
-
-    if result.boards_removed:
-        news_item_text = create_news_item_text_from_boards(f"{news_item_text}Targets removed:", result.boards_removed)
-
-    if result.boards_modified:
-        news_item_text = create_news_item_text_from_boards(f"{news_item_text}Targets modified:", result.boards_modified)
-
-    return news_item_text
+    """TODO: Implement this function"""
+    pass
 
 
 def git_commit_and_push(files_to_commit: List[Path], branch_name: str, commit_msg: str) -> None:

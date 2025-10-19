@@ -27,9 +27,10 @@ class DiskPartitionLogicalDiskRelationship(ComponentDescriptor):
     See https://docs.microsoft.com/en-us/windows/win32/cimwin32prov/win32-logicaldisktopartition
     """
 
-    def __init__(self) -> None:
+    def __init__(self) ->None:
         """Initialiser."""
-        super().__init__(DiskToPartitionMsdnDefinition, win32_class_name="Win32_LogicalDiskToPartition")
+        """TODO: Implement this function"""
+        pass
 
     @property
     def component_id(self) -> str:

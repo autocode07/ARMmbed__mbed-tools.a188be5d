@@ -160,9 +160,11 @@ class Win32DeviceIdParser:
         return UsbIdentifier(**self.split_id_elements(parts, serial_number))
 
 
-def parse_device_id(id_string: Optional[str], serial_number: Optional[str] = None) -> UsbIdentifier:
+def parse_device_id(id_string: Optional[str], serial_number: Optional[str]=None
+    ) ->UsbIdentifier:
     """Parses the device id string and retrieves the different elements of interest.
 
     See https://docs.microsoft.com/en-us/windows-hardware/drivers/install/standard-usb-identifiers
     """
-    return Win32DeviceIdParser().parse(id_string, serial_number)
+    """TODO: Implement this function"""
+    pass

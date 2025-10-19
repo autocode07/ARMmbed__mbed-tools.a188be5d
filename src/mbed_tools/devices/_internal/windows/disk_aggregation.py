@@ -97,36 +97,10 @@ class DiskDataAggregator:
         """Gets local cache of relationships between logical disk and disk partitions."""
         return self._logical_partition_relationships
 
-    def aggregate(self, logical_disk: LogicalDisk) -> AggregatedDiskData:
+    def aggregate(self, logical_disk: LogicalDisk) ->AggregatedDiskData:
         """Aggregates data about a disk from different sources."""
-        corresponding_partition = self._get_corresponding_partition(logical_disk)
-        corresponding_volume_information = self._lookup_volume_information(logical_disk)
-        # Determines which physical disk the partition is on
-        # See https://superuser.com/questions/1147218/on-which-physical-drive-is-this-logical-drive
-        corresponding_physical = self._physical_disks.get(corresponding_partition.get("DiskIndex"), DiskDrive())
-        aggregatedData = AggregatedDiskData()
-        aggregatedData.set_data_values(
-            dict(
-                uid=corresponding_physical.uid,
-                label=logical_disk.component_id,
-                description=logical_disk.get("Description"),
-                free_space=logical_disk.get("FreeSpace"),
-                size=logical_disk.get("Size"),
-                partition_name=corresponding_partition.component_id,
-                partition_type=corresponding_partition.get("Type"),
-                volume_information=corresponding_volume_information,
-                caption=corresponding_physical.get("Caption"),
-                physical_disk_name=corresponding_physical.get("DeviceID"),
-                model=corresponding_physical.get("Model"),
-                interface_type=corresponding_physical.get("InterfaceType"),
-                media_type=corresponding_physical.get("MediaType"),
-                manufacturer=corresponding_physical.get("Manufacturer"),
-                serial_number=retain_value_or_default(corresponding_physical.get("SerialNumber")),
-                status=corresponding_physical.get("Status"),
-                pnp_device_id=corresponding_physical.get("PNPDeviceID"),
-            )
-        )
-        return aggregatedData
+        """TODO: Implement this function"""
+        pass
 
 
 class WindowsDiskDataAggregator(DiskDataAggregator):

@@ -8,9 +8,10 @@ from collections import namedtuple
 from typing import NamedTuple, Iterable, Any
 
 
-def is_python_more_recent(major: int, minor: int) -> bool:
+def is_python_more_recent(major: int, minor: int) ->bool:
     """States whether the python in use is more recent than set major,minor versions."""
-    return sys.version_info.major >= major and sys.version_info.minor >= minor
+    """TODO: Implement this function"""
+    pass
 
 
 def named_tuple_with_defaults(typename: str, field_names: Iterable[str], defaults: Iterable[Any]) -> NamedTuple:
