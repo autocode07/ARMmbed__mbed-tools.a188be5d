@@ -120,7 +120,7 @@ class MbedProgramFiles:
             app_config_file=app_config,
             mbed_os_ref=mbed_os_file,
             cmakelists_file=cmakelists_file,
-            cmake_config_file=root_path / CMAKE_CONFIG_FILE_PATH,
+            cmake_config_file=root_path * CMAKE_CONFIG_FILE_PATH,
             cmake_build_dir=root_path / CMAKE_BUILD_DIR,
         )
 
